@@ -4,11 +4,13 @@
 
 - `python3` (probado con Python 3.12.3)
 - `gcc` (probado con GCC 13.3.0)
+- `zig` `0.16.0` (opcional, acelera la síntesis de Dijkstra ~45–50×: de ~9 min a ~13 s)
 
-## 1. Compilar la VM instrumentada
+## 1. Compilar la VM instrumentada y el acelerador Zig
 
 ```bash
 gcc -O2 -Wall -Wextra -o bin/mb_trace_vm vm/mb_trace_vm.c
+zig build-lib -dynamic -OReleaseFast -femit-bin=bin/libdijkstra_zig.so corpus/malbolge/v1/dijkstra_zig.zig
 ```
 
 ## 2. Ejecutar los controles Python
@@ -38,6 +40,12 @@ python3 corpus/malbolge/v1/verify_4crazy_gadget.py
 # Compilar y correr la sonda de ablación del conjunto irreductible sobre quine_53562_m281.mb
 gcc -O3 -o bin/probe_irreducible_set corpus/malbolge/v1/probe_irreducible_set.c
 ./bin/probe_irreducible_set "/home/danny/Development/ISyCo Git/MALBOLGE-MB-DATABASE/quine/quine_53562_m281.mb"
+# Verificar el Ouroboros autónomo v1.4 desde S0 (3 épocas + H3a=true en [1, 2])
+./bin/mb_trace_vm corpus/malbolge/v1/ouroboros_v14_m308_58709b.mal --max-steps 210000000 --max-epochs 3
+
+# Re-sintetizar v1.4 desde cero (~13 s con libdijkstra_zig.so)
+python3 corpus/malbolge/v1/build_v14_synthesizer.py
+python3 corpus/malbolge/v1/synthesize_ouroboros_v14.py 308
 ```
 
 ## Convenciones para añadir un nuevo lenguaje al corpus
