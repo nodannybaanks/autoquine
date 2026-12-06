@@ -1,0 +1,4 @@
+{"event":"S0","step":0,"a":0,"c":0,"d":0,"src_bytes":58709,"src_cells":57904,"state_sha256":"a436524174b585ab23fb9fe8621eebb7e268db9aeed475b7f93b83638491455c"}
+{"event":"EPOCH_BOUNDARY","epoch":1,"step":68220403,"a":10,"c":28794,"d":28719,"out_bytes":58709,"state_sha256":"ef9f4830cf42859ca7c05fa328deaed90fc51d49c293e0db355d60d27b55e534","exact_match_prev_epoch":-1}
+{"event":"EPOCH_BOUNDARY","epoch":2,"step":136412860,"a":10,"c":28794,"d":28719,"out_bytes":117418,"state_sha256":"db888ea12579012f17b961c9643e5956cb431748b4b88b971042e78498954cfe","exact_match_prev_epoch":-1}
+{"event":"EPOCH_BOUNDARY","epoch":3,"step":204605317,"a":10,"c":28794,"d":28719,"out_bytes":176127,"state_sha256":"13eb76bdcf54f4d67531b4f4704f972c6bb3df82f0e0b0471a65e793096ccc3b","exact_match_prev_epoch":-1}

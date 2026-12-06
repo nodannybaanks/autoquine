@@ -48,6 +48,21 @@ python3 corpus/malbolge/v1/build_v14_synthesizer.py
 python3 corpus/malbolge/v1/synthesize_ouroboros_v14.py 308
 ```
 
+## 5. Ejecutar y verificar Malbolge v2.0 (Strict Olmstead 1998 `[33..126]`)
+
+```bash
+# Verificar 3 épocas exactas en mb_trace_vm (permissive) y BolgeForge/oracle/mb_ref (estricto Olmstead 1998)
+./bin/mb_trace_vm corpus/malbolge/v2/ouroboros_v2_m308_58709b.mal --max-steps 215000000 --max-epochs 3
+"/home/danny/Development/ISyCo Git/BolgeForge/oracle/mb_ref" corpus/malbolge/v2/ouroboros_v2_m308_58709b.mal 215000000 | wc -c
+
+# Verificar H3a=TRUE completo (época 613 === época 1, 0/59,049 diff, ~93 s) bajo Olmstead 1998 estricto
+gcc -O3 -march=native -o bin/verify_v2_h3a_strict corpus/malbolge/v2/verify_v2_h3a_strict.c
+./bin/verify_v2_h3a_strict corpus/malbolge/v2/ouroboros_v2_m308_58709b.mal 613
+
+# Re-sintetizar v2.0 desde cero (~42 s con libdijkstra_zig.so; OURO_V2_H3A_PADS=1 por defecto)
+python3 corpus/malbolge/v2/synthesize_ouroboros_v2.py 308
+```
+
 ## Convenciones para añadir un nuevo lenguaje al corpus
 
 1. Crea `corpus/<lenguaje>/`.
