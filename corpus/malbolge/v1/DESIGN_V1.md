@@ -61,8 +61,22 @@ Ejecutado con `python3 corpus/malbolge/v1/test_restorer_in_pure_vm.py` (inyectan
   - **`exact_regs_equal(ep1, ep2) = true`**
   - **`H3a_EXACT_STATE_RECURRENCE = PASS`** (sobre el estado post-preámbulo; **NO** es aún un `.mb` autónomo desde `S0`).
 
-## 4. Siguiente paso (v1.2 — `.mb` autónomo desde `S0`)
+## 4. Verificación Fase B-prep (v1.2 — Código ASCII activado por 1 `rotr` + 65 datos — `PASS`)
 
-El preámbulo de `BolgeForge/synthesize.py` con `m = 308..314` tiene ~`4,400–5,000` opcodes de margen libre (~`40–45` escrituras directas), mientras que el restaurador desenrollado ocupa `412` escrituras. Para compilar un `.mb` 100% autónomo desde `S0`:
-1. Colocar el código del restaurador en el espacio libre del archivo fuente `Q` (0 opcodes de preámbulo) y sintetizar un mini-bootstrap (~20–30 celdas, cabe en `m=308`) que lo mueva/sume `+94` a la cola `54000..55067`, **o** comprimir el restaurador a un solo loop (~80 celdas).
-2. Validar el `.mb` autónomo final desde `S0` en `vm/mb_trace_vm`, `mb_classic_indep`, `BolgeForge/mb_ref` y `oracle_classic.py`.
+Ejecutado con `python3 corpus/malbolge/v1/test_compressed_restorer_v12.py`:
+- **Innovación clave:** el código del restaurador vive como caracteres ASCII imprimibles `[33..126]` (sin escribirse vía `crazy`) y se vuelve inmutable (`>= 19,694 > 126`) con **1 solo `rotr` (`*`) por celda**.
+- **Planificación DP sobre `(step_idx, c mod 94)`** con `SPIN_RUNWAY = 27` (cruza ambos huecos de `1 rotr`: 6 residuos `[79..84]` y 26 residuos `[22..47]`, logrando `94/94` residuos solubles).
+- **Reducción de escrituras de datos:** de `412` → **`71`** (`65` celdas de datos en `58500..58564` + `6` punteros en el loop slice; `code_len = 4,264` en ASCII imprimible).
+- **Resultado en VM Classic 100% pura:**
+  - `epochs_ok = 3`, `mismatch = false`, `steps = 186,677,173`
+  - **`exact_mem_diff(ep1, ep2) = 0 / 59,049`**
+  - **`exact_regs_equal(ep1, ep2) = true`**
+  - **`H3a_EXACT_STATE_RECURRENCE = PASS`** (post-preámbulo).
+
+## 5. Presupuesto exacto medido para v1.3 (`.mb` 100% autónomo desde `S0`)
+
+Medición real en `BolgeForge/synthesize.py 311`:
+- Margen libre antes del loop slice (`capacity = 28,767`): **`2,952` opcodes** (`g_synth` media `40.7` ops/celda + `g_ret` `4.4` ops/celda ≈ `45` ops/celda).
+- Cola libre (`2C..59048` = `58,468..59,048`): **`581` celdas**.
+- **Brecha cuantificada exacta:** el restaurador desenrollado actual (`code_len = 4,264` + `71` escrituras de datos ≈ `3,200` ops) excede el presupuesto de `2,952` opcodes libres.
+- **Objetivo concreto de v1.3:** reemplazar los 75 pasos desenrollados por un **bucle compacto de restauración** (`code_len <= 400` celdas, `data_len <= 25` celdas, costo total `< 2,500` opcodes) que quepa dentro de los `2,952` opcodes libres de `m = 311` para sintetizar el primer `.mb` autónomo desde `S0`.
