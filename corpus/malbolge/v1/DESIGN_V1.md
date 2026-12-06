@@ -46,11 +46,23 @@ Verificada exhaustivamente sobre los $59{,}049 \times 59{,}049 = 3{,}486{,}784{,
 4. **Re-entrancia nativa sin modificación de VM:**
    - Colocando las instrucciones del restaurador en celdas con valor `> 126` (por ejemplo en la cola libre `2C..59048`), la semántica clásica de Ben Olmstead **no cifra ninguna instrucción del restaurador**.
 
-## 3. Siguiente paso (v1.1 — Integración en sintetizador BolgeForge)
+## 3. Verificación Fase A (Restaurador inmutable en VM Classic 100% pura — `PASS`)
 
-1. Copiar `BolgeForge/synthesize.py` como sintetizador local en `corpus/malbolge/v1/` con `m = 308` (o `m = 299`, donde hay ~3,600–4,400 opcodes de margen libre en el preámbulo y >2,800 celdas libres en la cola).
-2. En `targets`:
-   - Sumar `+94` a las 13 celdas `IMMUTABLE_OK` del bloque de transición (y a los 18 landing pads de `jmp` para lograr `diff = 0` total en H3a).
-   - Reemplazar `HALT` (`capacity + 216`) por `jmp` hacia el restaurador inmutable en la cola.
-   - Escribir el restaurador de 5 celdas (`~130` celdas inmutables en la cola libre `2C..59048`) que restaura las 5 celdas exactas y salta a `S_entry`.
-3. Validar el artefacto `.mb` resultante con `vm/mb_trace_vm` (`h3a_exact_state_recurrence == true`), `mb_classic_indep`, `BolgeForge/mb_ref` y `oracle_classic.py`.
+Ejecutado con `python3 corpus/malbolge/v1/test_restorer_in_pure_vm.py` (inyectando las 412 escrituras del restaurador + `+94` en las 40 celdas de transición y 18 landing pads en `S_entry`, y corriendo desde ahí una VM Classic de Olmstead **100% sin modificar**, sin hooks ni reinicios externos):
+
+- **Código inmutable (`> 126`):** `337` celdas (`54000..54336`)
+- **Datos inmutables:** `68` celdas (`55000..55067`)
+- **Total de escrituras en `S_entry`:** `412` (+ `+94` en 40 celdas de transición y 18 landing pads)
+- **Resultado observado:**
+  - `epochs_ok = 3`, `mismatch = false`, `steps = 186,669,319`
+  - `epoch1_boundary`: `step=62,239,847, a=10, c=26256, d=26181`
+  - `epoch2_boundary`: `step=124,454,583, a=10, c=26256, d=26181`
+  - **`exact_mem_diff(ep1, ep2) = 0 / 59,049`**
+  - **`exact_regs_equal(ep1, ep2) = true`**
+  - **`H3a_EXACT_STATE_RECURRENCE = PASS`** (sobre el estado post-preámbulo; **NO** es aún un `.mb` autónomo desde `S0`).
+
+## 4. Siguiente paso (v1.2 — `.mb` autónomo desde `S0`)
+
+El preámbulo de `BolgeForge/synthesize.py` con `m = 308..314` tiene ~`4,400–5,000` opcodes de margen libre (~`40–45` escrituras directas), mientras que el restaurador desenrollado ocupa `412` escrituras. Para compilar un `.mb` 100% autónomo desde `S0`:
+1. Colocar el código del restaurador en el espacio libre del archivo fuente `Q` (0 opcodes de preámbulo) y sintetizar un mini-bootstrap (~20–30 celdas, cabe en `m=308`) que lo mueva/sume `+94` a la cola `54000..55067`, **o** comprimir el restaurador a un solo loop (~80 celdas).
+2. Validar el `.mb` autónomo final desde `S0` en `vm/mb_trace_vm`, `mb_classic_indep`, `BolgeForge/mb_ref` y `oracle_classic.py`.
