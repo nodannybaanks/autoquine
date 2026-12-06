@@ -1,0 +1,130 @@
+{
+  "E3_1_orchestrated": {
+    "lane": "E3-1_ORCHESTRATED_EXTERNAL_RUNNER",
+    "classification": "ORCHESTRATED",
+    "native_H3_claim": false,
+    "epochs": 3,
+    "seed_sha256": "96b670b825372a0f41fa3b574d47457f92654b76411e5d5be4c438003087610e",
+    "trace": [
+      {
+        "gen": 1,
+        "in_sha256": "96b670b825372a0f41fa3b574d47457f92654b76411e5d5be4c438003087610e",
+        "out_indep_sha256": "96b670b825372a0f41fa3b574d47457f92654b76411e5d5be4c438003087610e",
+        "out_mbref_sha256": "96b670b825372a0f41fa3b574d47457f92654b76411e5d5be4c438003087610e",
+        "out_bytes": 53562,
+        "byte_exact_to_seed": true,
+        "cross_engine_match": true,
+        "indep_wall_s": 0.2758,
+        "mbref_wall_s": 0.1322,
+        "indep_stderr": "steps: 62239852 | status: HALTED | out_bytes: 53562 | src_cells: 52828"
+      },
+      {
+        "gen": 2,
+        "in_sha256": "96b670b825372a0f41fa3b574d47457f92654b76411e5d5be4c438003087610e",
+        "out_indep_sha256": "96b670b825372a0f41fa3b574d47457f92654b76411e5d5be4c438003087610e",
+        "out_mbref_sha256": "96b670b825372a0f41fa3b574d47457f92654b76411e5d5be4c438003087610e",
+        "out_bytes": 53562,
+        "byte_exact_to_seed": true,
+        "cross_engine_match": true,
+        "indep_wall_s": 0.2739,
+        "mbref_wall_s": 0.1383,
+        "indep_stderr": "steps: 62239852 | status: HALTED | out_bytes: 53562 | src_cells: 52828"
+      },
+      {
+        "gen": 3,
+        "in_sha256": "96b670b825372a0f41fa3b574d47457f92654b76411e5d5be4c438003087610e",
+        "out_indep_sha256": "96b670b825372a0f41fa3b574d47457f92654b76411e5d5be4c438003087610e",
+        "out_mbref_sha256": "96b670b825372a0f41fa3b574d47457f92654b76411e5d5be4c438003087610e",
+        "out_bytes": 53562,
+        "byte_exact_to_seed": true,
+        "cross_engine_match": true,
+        "indep_wall_s": 0.2773,
+        "mbref_wall_s": 0.1403,
+        "indep_stderr": "steps: 62239852 | status: HALTED | out_bytes: 53562 | src_cells: 52828"
+      }
+    ],
+    "gate": "PASS"
+  },
+  "E3_2_c1_halt_redirection": {
+    "lane": "E3-2_C1_QUINE_HALT_REDIRECTION_NO_RESTORE",
+    "budget_justification": "Baseline m281 requires 62,239,852 steps for epoch 1; budget set to 65,000,000 steps to observe post-HALT continuation.",
+    "results": {
+      "nop68": {
+        "candidate_path": "candidates/c1_quine_m281_halt_to_nop68.mb",
+        "candidate_sha256": "deabc8089bb4f414e6494f01845b2a17c4cf162de5eeb4646d0b88269cd5db34",
+        "patched_cells": [
+          26163,
+          52577
+        ],
+        "target_op": 68,
+        "vm_result": {
+          "program": "/home/danny/Development/ISyCo/experiments/MALBOLGE_OUROBOROS_V0/candidates/c1_quine_m281_halt_to_nop68.mb",
+          "status": "HALTED",
+          "steps": 62242706,
+          "src_bytes": 53562,
+          "src_cells": 52828,
+          "out_bytes": 53565,
+          "epochs_matched": 1,
+          "epoch_mismatch": true,
+          "h3a_exact_state_recurrence": false,
+          "h3a_matched_epochs": [
+            -1,
+            -1
+          ],
+          "final_regs": {
+            "a": 59048,
+            "c": 198,
+            "d": 26380
+          },
+          "s0_state_sha256": "ecab3e46aa65339a6d8e0173c48cb59cbebde4778efbc3edf13df865084d3b33",
+          "final_state_sha256": "a46de95d85c35c45f28994080fdf1838824dcb786bf70260fcc8d926169f6e84",
+          "mem_diff_total": 25986,
+          "mem_diff_in_src": 25972,
+          "mem_diff_in_tail": 14,
+          "cells_executed": 25770,
+          "cells_written_by_rot_crz": 26748
+        },
+        "gate_H3a": "FAIL",
+        "gate_H3b": "FAIL"
+      },
+      "jmp4": {
+        "candidate_path": "candidates/c1_quine_m281_halt_to_jmp4.mb",
+        "candidate_sha256": "0735e344658358901ab41fec07c5f51f4861b89d883036dfec3015237f31b1a6",
+        "patched_cells": [
+          26163,
+          52577
+        ],
+        "target_op": 4,
+        "vm_result": {
+          "program": "/home/danny/Development/ISyCo/experiments/MALBOLGE_OUROBOROS_V0/candidates/c1_quine_m281_halt_to_jmp4.mb",
+          "status": "HALTED",
+          "steps": 62239970,
+          "src_bytes": 53562,
+          "src_cells": 52828,
+          "out_bytes": 53562,
+          "epochs_matched": 1,
+          "epoch_mismatch": false,
+          "h3a_exact_state_recurrence": false,
+          "h3a_matched_epochs": [
+            -1,
+            -1
+          ],
+          "final_regs": {
+            "a": 59048,
+            "c": 198,
+            "d": 127
+          },
+          "s0_state_sha256": "dbe862e11ad450ffa90fa47aaa7b4cd8c3d72978e6af387b3ad4e87c2150b894",
+          "final_state_sha256": "acab534a5ac3ca9ce45c57774a1e0e0e2b39b950c4fbf2b44a5ebdc676b8df4e",
+          "mem_diff_total": 25798,
+          "mem_diff_in_src": 25793,
+          "mem_diff_in_tail": 5,
+          "cells_executed": 25554,
+          "cells_written_by_rot_crz": 26748
+        },
+        "gate_H3a": "FAIL",
+        "gate_H3b": "FAIL"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+Of 16 irreducible code cells, 13 can be made immutable (+94 > 126) without breaking epoch 1:
+  cell 25947: NEEDS_XLAT_MUTATION
+  cell 25975: NEEDS_XLAT_MUTATION
+  cell 26004: NEEDS_XLAT_MUTATION
+  cell 26123: IMMUTABLE_OK
+  cell 26124: IMMUTABLE_OK
+  cell 26125: IMMUTABLE_OK
+  cell 26135: IMMUTABLE_OK
+  cell 26136: IMMUTABLE_OK
+  cell 26137: IMMUTABLE_OK
+  cell 26146: IMMUTABLE_OK
+  cell 26147: IMMUTABLE_OK
+  cell 26148: IMMUTABLE_OK
+  cell 26149: IMMUTABLE_OK
+  cell 26150: IMMUTABLE_OK
+  cell 26161: IMMUTABLE_OK
+  cell 26162: IMMUTABLE_OK
+3-epoch test with immutable +94 cells + restoring ONLY 5 cells (2 data + 3 xlat): epochs_ok=3 mismatch=false

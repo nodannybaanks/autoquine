@@ -1,0 +1,57 @@
+{
+  "all_passed": true,
+  "tests": [
+    {
+      "test": "cross_interpreter_c2_emitting_cycle",
+      "source": "4}",
+      "t1": 255,
+      "t2": 415,
+      "period": 160,
+      "exact_full_state_recurrence_python_oracle": true,
+      "regs_at_boundary": {
+        "a": 17,
+        "c": 153,
+        "d": 29445
+      },
+      "period_out_hex": "0f5c",
+      "is_quine_H3a": false,
+      "gate_reason": "REJECT_OUTPUT_MISMATCH_NOT_QUINE",
+      "result": "PASS"
+    },
+    {
+      "test": "neg1_altered_output",
+      "rejected": true,
+      "reason": "REJECT_OUTPUT_MISMATCH_NOT_QUINE",
+      "result": "PASS"
+    },
+    {
+      "test": "neg2_external_restart_orchestrated",
+      "rejected": true,
+      "reason": "REJECT_ORCHESTRATED_NOT_NATIVE",
+      "result": "PASS"
+    },
+    {
+      "test": "neg3_silent_loop_no_output",
+      "source": "-o",
+      "exact_vm_cycle_verified_python": true,
+      "out_bytes": 0,
+      "rejected_for_H3a": true,
+      "reason": "REJECT_SILENT_LOOP_NO_OUTPUT",
+      "result": "PASS"
+    },
+    {
+      "test": "neg4_incomplete_state_1cell_diff",
+      "rejected": true,
+      "reason": "REJECT_FULL_MEMORY_MISMATCH",
+      "result": "PASS"
+    },
+    {
+      "test": "neg5_budget_exhaustion",
+      "status": "MAX_STEPS",
+      "steps": 100,
+      "epochs_matched": 0,
+      "h3a": false,
+      "result": "PASS"
+    }
+  ]
+}

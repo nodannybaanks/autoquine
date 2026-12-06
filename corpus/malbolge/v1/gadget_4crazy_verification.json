@@ -1,0 +1,11 @@
+{
+  "rotr_fixed_points": [
+    0,
+    29524,
+    59048
+  ],
+  "collapse_exhaustive_59049": "PASS",
+  "bijection_exhaustive_59049": "PASS",
+  "total_pairs_implied": 3486784401,
+  "gate": "PASS"
+}

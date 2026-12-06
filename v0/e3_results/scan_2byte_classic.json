@@ -1,0 +1,12 @@
+{
+  "space": "all_2byte_classic_malbolge",
+  "candidates_tested": 8836,
+  "max_steps_per_candidate": 65536,
+  "halted": 8785,
+  "exact_full_state_cycles_found": 18,
+  "emitting_exact_cycles": 2,
+  "silent_exact_cycles": 15,
+  "native_quine_hits": 0,
+  "witness_emitting_cycle": {"found": true, "bytes": [52, 125], "t1": 255, "t2": 415, "period": 160, "out_per_period": 2},
+  "witness_silent_cycle": {"found": true, "bytes": [45, 111], "t1": 31, "t2": 55, "period": 24}
+}

@@ -1,0 +1,124 @@
+{
+  "A": {
+    "control": "A_classic_quine",
+    "path": "python_controls/quine_a_classic.py",
+    "src_bytes": 41,
+    "out_bytes": 41,
+    "src_sha256": "2365292c4c42427794fb27da61d6a48fa32d1ba78a0dac1fc76ba9e85a40b7b2",
+    "out_sha256": "2365292c4c42427794fb27da61d6a48fa32d1ba78a0dac1fc76ba9e85a40b7b2",
+    "byte_exact": true,
+    "gate": "PASS"
+  },
+  "B": {
+    "control": "B_single_process_self_exec",
+    "path": "python_controls/quine_b_single_process.py",
+    "src_bytes": 1866,
+    "src_sha256": "1d31d7b6dbb3db940cfbf1547c2ce6691a8eac4212fa612bb0efcf6f2e8397de",
+    "epochs": 5,
+    "single_pid": true,
+    "pid": 1069235,
+    "stack_depths_observed": [
+      2
+    ],
+    "constant_stack_depth": true,
+    "all_epochs_byte_exact_to_disk_source": true,
+    "state_partition": {
+      "conserved": [
+        "source_bytes_Q",
+        "source_sha256",
+        "process_pid",
+        "stack_depth"
+      ],
+      "varying_explicit_observer": [
+        "S.gen (1..5)",
+        "S.trace (append-only)",
+        "S.next_src (handoff slot)"
+      ],
+      "counter_location": "explicit in-process dict _OURO_STATE passed to exec namespace (trampoline avoids stack growth)"
+    },
+    "trace": [
+      {
+        "gen": 1,
+        "pid": 1069235,
+        "stack_depth": 2,
+        "src_bytes": 1866,
+        "src_sha256": "1d31d7b6dbb3db940cfbf1547c2ce6691a8eac4212fa612bb0efcf6f2e8397de"
+      },
+      {
+        "gen": 2,
+        "pid": 1069235,
+        "stack_depth": 2,
+        "src_bytes": 1866,
+        "src_sha256": "1d31d7b6dbb3db940cfbf1547c2ce6691a8eac4212fa612bb0efcf6f2e8397de"
+      },
+      {
+        "gen": 3,
+        "pid": 1069235,
+        "stack_depth": 2,
+        "src_bytes": 1866,
+        "src_sha256": "1d31d7b6dbb3db940cfbf1547c2ce6691a8eac4212fa612bb0efcf6f2e8397de"
+      },
+      {
+        "gen": 4,
+        "pid": 1069235,
+        "stack_depth": 2,
+        "src_bytes": 1866,
+        "src_sha256": "1d31d7b6dbb3db940cfbf1547c2ce6691a8eac4212fa612bb0efcf6f2e8397de"
+      },
+      {
+        "gen": 5,
+        "pid": 1069235,
+        "stack_depth": 2,
+        "src_bytes": 1866,
+        "src_sha256": "1d31d7b6dbb3db940cfbf1547c2ce6691a8eac4212fa612bb0efcf6f2e8397de"
+      }
+    ],
+    "gate_H1": "PASS"
+  },
+  "C": {
+    "control": "C_external_runner_orchestrated",
+    "classification": "ORCHESTRATED",
+    "seed_path": "python_controls/quine_a_classic.py",
+    "epochs": 5,
+    "seed_sha256": "2365292c4c42427794fb27da61d6a48fa32d1ba78a0dac1fc76ba9e85a40b7b2",
+    "final_sha256": "2365292c4c42427794fb27da61d6a48fa32d1ba78a0dac1fc76ba9e85a40b7b2",
+    "trace": [
+      {
+        "gen": 1,
+        "in_sha256": "2365292c4c42427794fb27da61d6a48fa32d1ba78a0dac1fc76ba9e85a40b7b2",
+        "out_sha256": "2365292c4c42427794fb27da61d6a48fa32d1ba78a0dac1fc76ba9e85a40b7b2",
+        "out_bytes": 41,
+        "byte_exact": true
+      },
+      {
+        "gen": 2,
+        "in_sha256": "2365292c4c42427794fb27da61d6a48fa32d1ba78a0dac1fc76ba9e85a40b7b2",
+        "out_sha256": "2365292c4c42427794fb27da61d6a48fa32d1ba78a0dac1fc76ba9e85a40b7b2",
+        "out_bytes": 41,
+        "byte_exact": true
+      },
+      {
+        "gen": 3,
+        "in_sha256": "2365292c4c42427794fb27da61d6a48fa32d1ba78a0dac1fc76ba9e85a40b7b2",
+        "out_sha256": "2365292c4c42427794fb27da61d6a48fa32d1ba78a0dac1fc76ba9e85a40b7b2",
+        "out_bytes": 41,
+        "byte_exact": true
+      },
+      {
+        "gen": 4,
+        "in_sha256": "2365292c4c42427794fb27da61d6a48fa32d1ba78a0dac1fc76ba9e85a40b7b2",
+        "out_sha256": "2365292c4c42427794fb27da61d6a48fa32d1ba78a0dac1fc76ba9e85a40b7b2",
+        "out_bytes": 41,
+        "byte_exact": true
+      },
+      {
+        "gen": 5,
+        "in_sha256": "2365292c4c42427794fb27da61d6a48fa32d1ba78a0dac1fc76ba9e85a40b7b2",
+        "out_sha256": "2365292c4c42427794fb27da61d6a48fa32d1ba78a0dac1fc76ba9e85a40b7b2",
+        "out_bytes": 41,
+        "byte_exact": true
+      }
+    ],
+    "gate": "PASS"
+  }
+}

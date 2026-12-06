@@ -1,0 +1,2 @@
+{"event":"S0","step":0,"a":0,"c":0,"d":0,"src_bytes":53562,"src_cells":52828,"state_sha256":"5a9fe40cf60eb36052ce72b1fcc34f6f74d6c4ef0634441f99b69cbb5c2ba8ec"}
+{"event":"EPOCH_BOUNDARY","epoch":1,"step":62239847,"a":10,"c":26256,"d":26181,"out_bytes":53562,"state_sha256":"7a8e66184c68c44f75f3a11c17abb2367f203ff82f864d68ada1a30f2a2a7125","exact_match_prev_epoch":-1}

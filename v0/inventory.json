@@ -1,0 +1,198 @@
+{
+  "experiment": "MALBOLGE_OUROBOROS_V0",
+  "compose_slug": "malbolge-ouroboros-v0-20261206",
+  "compose_sha256_file": "b40a8aa9230ba09041b7bb341539d9c44b561e05a6b7f4a3b6b56370e9c7fd3a",
+  "environment": {
+    "python": "3.12.3",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "platform": "linux"
+  },
+  "repos": {
+    "ISyCo": {
+      "path": "/home/danny/Development/ISyCo",
+      "head_commit": "6f482ea717a92233b67f3c48b0ffe934ef88f1cd",
+      "dirty": true,
+      "dirty_entries_count": 741
+    },
+    "MALBOLGE-MB-DATABASE": {
+      "path": "/home/danny/Development/ISyCo Git/MALBOLGE-MB-DATABASE",
+      "head_commit": "603a6e7ef23dcd2b6bc3b235e3db53c7146bcd94",
+      "dirty": true,
+      "dirty_entries_count": 10
+    },
+    "BolgeForge": {
+      "path": "/home/danny/Development/ISyCo Git/BolgeForge",
+      "head_commit": "0f4b3a5dc3e87d77b318a730d168160758881ad7",
+      "dirty": true,
+      "dirty_entries_count": 2
+    },
+    "Kaleidoscope": {
+      "path": "/home/danny/Development/ISyCo Git/Kaleidoscope",
+      "head_commit": "ee07fab782bc5ac2fbf0422e9397a56d43096ee7",
+      "dirty": true,
+      "dirty_entries_count": 31
+    }
+  },
+  "interpreters": {
+    "mb_classic_indep": {
+      "source": "/home/danny/Development/ISyCo Git/MALBOLGE-MB-DATABASE/quine/evidence/mb_classic_indep.c",
+      "source_sha256": "83397358be9b10449c63802647c1988317c4355172f2627d7ae2a5507e8528d9",
+      "compiled_bin": "bin/mb_classic_indep",
+      "flags": [
+        "-O2",
+        "-Wall",
+        "-Wextra"
+      ],
+      "dialect": "Classic 3^10 (59049 cells), Olmstead semantics"
+    },
+    "mb_ref_bolgeforge": {
+      "binary": "/home/danny/Development/ISyCo Git/BolgeForge/mb_ref",
+      "binary_sha256": "463723a2484d1ea384472c232cfe89fdce7a19aa73d4d2396c2cc68f6d45889a",
+      "dialect": "Classic 3^10 (59049 cells), BolgeForge reference C oracle"
+    },
+    "oracle_classic_py": {
+      "source": "/home/danny/Development/ISyCo Git/MALBOLGE-MB-DATABASE/tools/oracle_classic.py",
+      "source_sha256": "f04502081fe14244e236754a3e83cfbfc15534016068e0e99a728802758aa4ca",
+      "dialect": "Classic 3^10 (59049 cells), Python reference oracle"
+    }
+  },
+  "kaleidoscope_note": {
+    "path": "/home/danny/Development/ISyCo Git/Kaleidoscope",
+    "architecture": "Closed-loop external ring: FLOW-B -> BEAT -> WAV -> detector -> intention -> FLOW-RG",
+    "relevance": "Analogy for ORCHESTRATED external ring control; NOT native single-VM Malbolge recurrence"
+  },
+  "mb_database_python_track_note": {
+    "path": "/home/danny/Development/ISyCo Git/MALBOLGE-MB-DATABASE/python/README.md",
+    "finding": "NOT a Malbolge->Python translator for exec(). python.mb (Python hosted on Malbolge) is NOT_DEMONSTRATED; classic_compiler.py is host-side Python-subset->Classic compiler."
+  },
+  "baseline_verifications": {
+    "quine_m281": {
+      "stats": {
+        "path": "/home/danny/Development/ISyCo Git/MALBOLGE-MB-DATABASE/quine/quine_53562_m281.mb",
+        "bytes_total": 53562,
+        "bytes_program_non_ws": 52828,
+        "newlines": 734,
+        "sha256": "96b670b825372a0f41fa3b574d47457f92654b76411e5d5be4c438003087610e"
+      },
+      "mb_classic_indep": {
+        "cmd": [
+          "/home/danny/Development/ISyCo/experiments/MALBOLGE_OUROBOROS_V0/bin/mb_classic_indep",
+          "/home/danny/Development/ISyCo Git/MALBOLGE-MB-DATABASE/quine/quine_53562_m281.mb"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.2711,
+        "out_bytes": 53562,
+        "out_sha256": "96b670b825372a0f41fa3b574d47457f92654b76411e5d5be4c438003087610e",
+        "src_sha256": "96b670b825372a0f41fa3b574d47457f92654b76411e5d5be4c438003087610e",
+        "byte_exact_quine": true,
+        "stderr": "steps: 62239852 | status: HALTED | out_bytes: 53562 | src_cells: 52828",
+        "out_file": "baseline/quine_m281.mb_classic_indep.out",
+        "err_file": "baseline/quine_m281.mb_classic_indep.err"
+      },
+      "mb_ref": {
+        "cmd": [
+          "/home/danny/Development/ISyCo Git/BolgeForge/mb_ref",
+          "/home/danny/Development/ISyCo Git/MALBOLGE-MB-DATABASE/quine/quine_53562_m281.mb"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.1346,
+        "out_bytes": 53562,
+        "out_sha256": "96b670b825372a0f41fa3b574d47457f92654b76411e5d5be4c438003087610e",
+        "src_sha256": "96b670b825372a0f41fa3b574d47457f92654b76411e5d5be4c438003087610e",
+        "byte_exact_quine": true,
+        "stderr": "",
+        "out_file": "baseline/quine_m281.mb_ref.out",
+        "err_file": "baseline/quine_m281.mb_ref.err"
+      },
+      "cross_engine_identical_output": true,
+      "gate_H2": "PASS"
+    },
+    "lutter_2015": {
+      "stats": {
+        "path": "/home/danny/Development/ISyCo Git/BolgeForge/reference/malbolge_org/quine.mal",
+        "bytes_total": 59852,
+        "bytes_program_non_ws": 59032,
+        "newlines": 820,
+        "sha256": "dca8476f8b70c8462c32f661f63c5f8b1ad6c33946b3c7a9a35186c824117d98"
+      },
+      "mb_classic_indep": {
+        "cmd": [
+          "/home/danny/Development/ISyCo/experiments/MALBOLGE_OUROBOROS_V0/bin/mb_classic_indep",
+          "/home/danny/Development/ISyCo Git/BolgeForge/reference/malbolge_org/quine.mal"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.309,
+        "out_bytes": 59852,
+        "out_sha256": "dca8476f8b70c8462c32f661f63c5f8b1ad6c33946b3c7a9a35186c824117d98",
+        "src_sha256": "dca8476f8b70c8462c32f661f63c5f8b1ad6c33946b3c7a9a35186c824117d98",
+        "byte_exact_quine": true,
+        "stderr": "steps: 69547437 | status: HALTED | out_bytes: 59852 | src_cells: 59032",
+        "out_file": "baseline/lutter_2015.mb_classic_indep.out",
+        "err_file": "baseline/lutter_2015.mb_classic_indep.err"
+      },
+      "mb_ref": {
+        "cmd": [
+          "/home/danny/Development/ISyCo Git/BolgeForge/mb_ref",
+          "/home/danny/Development/ISyCo Git/BolgeForge/reference/malbolge_org/quine.mal"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.1483,
+        "out_bytes": 59852,
+        "out_sha256": "dca8476f8b70c8462c32f661f63c5f8b1ad6c33946b3c7a9a35186c824117d98",
+        "src_sha256": "dca8476f8b70c8462c32f661f63c5f8b1ad6c33946b3c7a9a35186c824117d98",
+        "byte_exact_quine": true,
+        "stderr": "",
+        "out_file": "baseline/lutter_2015.mb_ref.out",
+        "err_file": "baseline/lutter_2015.mb_ref.err"
+      },
+      "cross_engine_identical_output": true,
+      "gate_H2": "PASS"
+    },
+    "lutter_2012": {
+      "stats": {
+        "path": "/home/danny/Development/ISyCo Git/BolgeForge/reference/malbolge_org/quine-2012.mal",
+        "bytes_total": 59032,
+        "bytes_program_non_ws": 59032,
+        "newlines": 0,
+        "sha256": "419e274e3fa7f6356473a17058571cf3bcca9b0652063c27acebce064a800a4f"
+      },
+      "mb_classic_indep": {
+        "cmd": [
+          "/home/danny/Development/ISyCo/experiments/MALBOLGE_OUROBOROS_V0/bin/mb_classic_indep",
+          "/home/danny/Development/ISyCo Git/BolgeForge/reference/malbolge_org/quine-2012.mal"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.3074,
+        "out_bytes": 59032,
+        "out_sha256": "419e274e3fa7f6356473a17058571cf3bcca9b0652063c27acebce064a800a4f",
+        "src_sha256": "419e274e3fa7f6356473a17058571cf3bcca9b0652063c27acebce064a800a4f",
+        "byte_exact_quine": true,
+        "stderr": "steps: 69031648 | status: HALTED | out_bytes: 59032 | src_cells: 59032",
+        "out_file": "baseline/lutter_2012.mb_classic_indep.out",
+        "err_file": "baseline/lutter_2012.mb_classic_indep.err"
+      },
+      "mb_ref": {
+        "cmd": [
+          "/home/danny/Development/ISyCo Git/BolgeForge/mb_ref",
+          "/home/danny/Development/ISyCo Git/BolgeForge/reference/malbolge_org/quine-2012.mal"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.1467,
+        "out_bytes": 59032,
+        "out_sha256": "419e274e3fa7f6356473a17058571cf3bcca9b0652063c27acebce064a800a4f",
+        "src_sha256": "419e274e3fa7f6356473a17058571cf3bcca9b0652063c27acebce064a800a4f",
+        "byte_exact_quine": true,
+        "stderr": "",
+        "out_file": "baseline/lutter_2012.mb_ref.out",
+        "err_file": "baseline/lutter_2012.mb_ref.err"
+      },
+      "cross_engine_identical_output": true,
+      "gate_H2": "PASS"
+    }
+  },
+  "deltas_m281_vs_lutter": {
+    "vs_lutter_2015_total_bytes": -6290,
+    "vs_lutter_2012_total_bytes": -5470,
+    "vs_lutter_program_bytes": -6204
+  }
+}
