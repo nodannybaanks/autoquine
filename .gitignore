@@ -3,3 +3,4 @@ v0/bin/
 __pycache__/
 *.pyc
 .pytest_cache/
+/.isymcp-duet
